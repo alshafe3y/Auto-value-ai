@@ -1,0 +1,195 @@
+{
+  "project": "AutoValue AI",
+  "task": "used-car price regression",
+  "target": "price_eur",
+  "model": "Random Forest",
+  "model_year": 2026,
+  "dataset": {
+    "file": "used_cars_europe_part1_a_500k.csv",
+    "source": "KTHESAT/european-used-car-market-2m-listings (Hugging Face)",
+    "columns_used": [
+      "make",
+      "model_group",
+      "price_eur",
+      "mileage_km",
+      "reg_year",
+      "power_hp",
+      "fuel",
+      "transmission",
+      "body_type"
+    ]
+  },
+  "rows_raw": 500000,
+  "rows_step1": 447814,
+  "rows_clean": 426107,
+  "listings": 426107,
+  "sample_rows": 150000,
+  "train_rows": 120000,
+  "test_rows": 30000,
+  "feature_columns": 163,
+  "cleaning_steps": [
+    {
+      "step": "Step 1 result",
+      "rows": 447814
+    },
+    {
+      "step": "Duplicates on unified columns",
+      "rows": 445427
+    },
+    {
+      "step": "Wrong brands (fewer than 20 listings)",
+      "rows": 445130
+    },
+    {
+      "step": "0 km on an old car",
+      "rows": 445109
+    },
+    {
+      "step": "Over 100,000 km per year",
+      "rows": 445107
+    },
+    {
+      "step": "IQR rule (3x) on price_eur",
+      "rows": 437923
+    },
+    {
+      "step": "IQR rule (3x) on mileage_km",
+      "rows": 437626
+    },
+    {
+      "step": "IQR rule (3x) on power_hp",
+      "rows": 427411
+    },
+    {
+      "step": "IQR rule (3x) on km_per_year",
+      "rows": 426107
+    }
+  ],
+  "quality_check": {
+    "duplicated_rows": 25529,
+    "power_zero_hp": 3954,
+    "mileage_above_400k": 794,
+    "price_above_150k": 5991,
+    "missing_pct": {
+      "make": 0.44,
+      "model_group": 49.44,
+      "price_eur": 0.0,
+      "mileage_km": 0.0,
+      "reg_year": 0.0,
+      "power_hp": 0.48,
+      "fuel": 2.7,
+      "transmission": 0.42,
+      "body_type": 20.55
+    }
+  },
+  "models": {
+    "linear_regression": {
+      "model": "Linear Regression",
+      "mae": 4751.33889846223,
+      "rmse": 6845.240797490027,
+      "r2": 0.7979883535102915
+    },
+    "decision_tree": {
+      "model": "Decision Tree",
+      "mae": 3724.886102873109,
+      "rmse": 5934.79009156313,
+      "r2": 0.8481517909401228
+    },
+    "random_forest": {
+      "model": "Random Forest",
+      "mae": 2998.5311375223714,
+      "rmse": 4680.731849121098,
+      "r2": 0.905544669498846
+    }
+  },
+  "chosen_model": {
+    "model": "Random Forest",
+    "mae": 2998.5311375223714,
+    "rmse": 4680.731849121098,
+    "r2": 0.905544669498846
+  },
+  "mae": 2998.5311375223714,
+  "rmse": 4680.731849121098,
+  "r2": 0.905544669498846,
+  "best_depth": 26,
+  "depth_sweep": [
+    {
+      "max_depth": 10,
+      "val_mae": 3843.7625224712765
+    },
+    {
+      "max_depth": 14,
+      "val_mae": 3356.6533259863977
+    },
+    {
+      "max_depth": 18,
+      "val_mae": 3171.29415580985
+    },
+    {
+      "max_depth": 22,
+      "val_mae": 3098.932129222998
+    },
+    {
+      "max_depth": 26,
+      "val_mae": 3078.762623151783
+    }
+  ],
+  "cross_validation": {
+    "folds": 5,
+    "results": {
+      "Linear Regression": {
+        "folds": [
+          0.8006876759751053,
+          0.7993742124196654,
+          0.8024085228236127,
+          0.8028961591505006,
+          0.7989944735792698
+        ],
+        "mean": 0.8008722087896307,
+        "std": 0.0015659227872772373
+      },
+      "Decision Tree": {
+        "folds": [
+          0.85013043771684,
+          0.8351707551453329,
+          0.8453751381279957,
+          0.8496375467830205,
+          0.8428453461559021
+        ],
+        "mean": 0.8446318447858182,
+        "std": 0.005450648699712618
+      },
+      "Random Forest (20 trees)": {
+        "folds": [
+          0.9024248678026392,
+          0.8973601657429995,
+          0.9009032787109394,
+          0.9054227391619432,
+          0.897342756815297
+        ],
+        "mean": 0.9006907616467636,
+        "std": 0.0030901748912406475
+      }
+    }
+  },
+  "residuals": {
+    "mean": -1.9869839526594646,
+    "median": -203.699987869325,
+    "std": 4680.809441521732,
+    "p05": -6503.136634645175,
+    "p95": 7089.999513431885,
+    "within_mae_pct": 67.26666666666667
+  },
+  "verdict_rules": {
+    "great_deal_below_pct": -10,
+    "overpriced_above_pct": 10,
+    "fair_price_between_pct": [
+      -10,
+      10
+    ]
+  },
+  "catalog_brands": 39,
+  "trained_at": "2026-12-13T05:42:43",
+  "training_seconds": 190.5,
+  "sklearn_version": "1.7.2"
+}

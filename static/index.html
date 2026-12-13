@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoValueAI · Used car valuation</title>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 16.5v-2.1c0-.5.3-.9.7-1.1l1.5-.6 1.9-2.7c.3-.4.7-.6 1.2-.6h5.4c.5 0 .9.2 1.2.6l1.9 2.7 1.5.6c.4.2.7.6.7 1.1v2.1"/>
+        <path d="M4.6 13.9h14.8"/>
+        <circle cx="7.6" cy="16.6" r="1.5"/>
+        <circle cx="16.4" cy="16.6" r="1.5"/>
+      </svg>
+    </span>
+    <span class="wordmark">AutoValue<span class="wm-accent">AI</span></span>
+  </div>
+
+  <nav class="nav">
+    <a class="nav-item is-active" href="#home" data-view="home">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 10.2 12 3.8l8.5 6.4V19a1.4 1.4 0 0 1-1.4 1.4H4.9A1.4 1.4 0 0 1 3.5 19z"/>
+      </svg>
+      <span>Home</span>
+    </a>
+    <a class="nav-item" href="#analyze" data-view="analyze">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 13.5h3.2l2.3-6 3.4 11 2.6-7.4 1.6 2.4H21"/>
+      </svg>
+      <span>Analyze</span>
+    </a>
+  </nav>
+
+  <div class="status">
+    <span class="dot" aria-hidden="true"></span>
+    <span id="model-status">Random Forest model ready</span>
+  </div>
+</aside>
+
+<main class="main">
+
+  <!-- ===================== HOME ===================== -->
+  <section class="view" id="view-home">
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="2.4"/>
+      </svg>
+      <span>Instant valuation · <span data-model-name>Random Forest</span></span>
+    </div>
+
+    <div class="home-grid">
+      <div class="home-copy">
+        <h1 class="hero">Every used car has a <span class="accent">fair price.</span><br>Know it before you deal.</h1>
+        <p class="lede">AutoValueAI learns from <span data-listings>429,850</span> real European listings to estimate what a car is worth from its brand, model, age, mileage and specs, then tells you if the asking price is a Great Deal, a Fair Price, or Overpriced.</p>
+        <button class="btn primary" type="button" data-go="analyze">
+          <span>Value a car</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 12h14M13 6.5 18.5 12 13 17.5"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="home-art" aria-hidden="true">
+        <svg viewBox="0 0 340 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 62h340" stroke-dasharray="7 9" opacity=".5"/>
+          <path d="M20 62 L20 51 C24 48.7 36 46.5 44 43 C52 37.5 60 28.7 68 24 C76 17.3 84 11.3 92 9 C100 4.7 108 4.2 116 4 C124 2.8 132 2.2 140 2 C148 1.8 156 2.3 164 3 C172 3.7 180 4.7 188 6 C196 7.3 204 8.3 212 11 C220 13.7 228 18.3 236 22 C244 25.7 252 30 260 33 C268 36 276 37.7 284 40 C292 42.3 303 44.8 308 47 C313 49.2 314 52 315 53 L315 62"/>
+          <path d="M78 27 C88 19 98 12.5 120 11 C134 10 152 9 166 10 C184 11 202 14 216 26 Z"/>
+          <path d="M152 9.8 V27"/>
+          <circle cx="65" cy="62" r="16" fill="#0c1117"/>
+          <circle cx="65" cy="62" r="5"/>
+          <circle cx="235" cy="62" r="16" fill="#0c1117"/>
+          <circle cx="235" cy="62" r="5"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+
+    <h2 class="section-title">How it <span class="accent">works</span></h2>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num">01</span>
+        <div class="step-body">
+          <h3>Describe the car</h3>
+          <p>Pick the brand and model, then enter the year, mileage, engine power, fuel, transmission and body type.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">02</span>
+        <div class="step-body">
+          <h3>The model prices it</h3>
+          <p>A <span data-model-name>Random Forest</span> trained on <span data-listings>429,850</span> real listings compares your car with the market and returns its fair price.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">03</span>
+        <div class="step-body">
+          <h3>Judge the deal</h3>
+          <p>Enter the seller's asking price and the meter shows instantly whether the listing is a Great Deal, a Fair Price, or Overpriced.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===================== ANALYZE ===================== -->
+  <section class="view" id="view-analyze" hidden>
+    <header class="analyze-head">
+      <h1 class="title">Value a <span class="accent">car</span></h1>
+      <p class="lead">Pick the brand and model, enter the car's details and the seller's asking price. The model returns the car's fair market value and the meter shows how the asking price compares.</p>
+    </header>
+
+    <div class="analyze-grid">
+
+      <form class="card form-card" id="car-form" novalidate>
+        <h2 class="card-title">Estimate the fair price</h2>
+        <p class="card-sub">All fields are required.</p>
+
+        <div class="fields">
+          <div class="field">
+            <label for="brand">Brand</label>
+            <div class="control">
+              <select id="brand" name="brand"></select>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg>
+            </div>
+            <p class="help">Choosing a brand loads its models below.</p>
+          </div>
+
+          <div class="field">
+            <label for="model">Model</label>
+            <div class="control">
+              <select id="model" name="model"></select>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg>
+            </div>
+            <p class="help">e.g. Golf, A4, Clio.</p>
+          </div>
+
+          <div class="field">
+            <label for="year">First registration (year)</label>
+            <div class="control">
+              <input id="year" name="year" type="number" inputmode="numeric" min="1990" max="2026" step="1">
+            </div>
+            <p class="help">Between 1990 and 2026.</p>
+          </div>
+
+          <div class="field">
+            <label for="km">Mileage (km)</label>
+            <div class="control">
+              <input id="km" name="km" type="number" inputmode="numeric" min="0" max="400000" step="1000">
+            </div>
+            <p class="help">Total kilometres driven.</p>
+          </div>
+
+          <div class="field">
+            <label for="hp">Engine power (hp)</label>
+            <div class="control">
+              <input id="hp" name="hp" type="number" inputmode="numeric" min="40" max="700" step="5">
+            </div>
+            <p class="help">You can find it in the car's papers.</p>
+          </div>
+
+          <div class="field">
+            <label for="fuel">Fuel type</label>
+            <div class="control">
+              <select id="fuel" name="fuel"></select>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg>
+            </div>
+            <p class="help">Petrol, diesel, hybrid or electric.</p>
+          </div>
+
+          <div class="field">
+            <label for="transmission">Transmission</label>
+            <div class="control">
+              <select id="transmission" name="transmission"></select>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg>
+            </div>
+            <p class="help">Automatic or manual gearbox.</p>
+          </div>
+
+          <div class="field">
+            <label for="body">Body type</label>
+            <div class="control">
+              <select id="body" name="body"></select>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg>
+            </div>
+            <p class="help">SUV, sedan, hatchback and so on.</p>
+          </div>
+
+          <div class="field field-wide">
+            <label for="ask">Asking price (€)</label>
+            <div class="control">
+              <input id="ask" name="ask" type="number" inputmode="numeric" min="1" step="50">
+            </div>
+            <p class="help">The price the seller is asking.</p>
+          </div>
+        </div>
+
+        <p class="form-error" id="form-error" hidden>Check the highlighted fields and try again.</p>
+
+        <div class="actions">
+          <button class="btn primary" type="submit" id="estimate-btn">
+            <svg class="wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 19 15.5 8.5"/>
+              <path d="M13.8 6.8 17.2 10.2"/>
+              <path d="M17.5 4v3M16 5.5h3M19.5 12.5v2.6M18.2 13.8h2.6"/>
+            </svg>
+            <span>Estimate value</span>
+          </button>
+          <button class="btn ghost" type="button" id="reset-btn">Reset</button>
+        </div>
+      </form>
+
+      <aside class="card verdict-card" id="verdict-card">
+        <div class="verdict-head">
+          <span class="eyebrow">Deal verdict</span>
+          <span class="pill is-empty" id="verdict-pill">No estimate</span>
+        </div>
+
+        <div class="verdict-body">
+          <p class="car-summary" id="car-summary">Enter the car's details to see its fair value.</p>
+          <div class="value" id="value">€—</div>
+          <p class="value-caption">fair market value</p>
+          <p class="ask-line" id="ask-line">Asking price and difference appear here.</p>
+
+          <div class="meter" id="meter">
+            <div class="meter-track">
+              <div class="meter-bar"></div>
+              <div class="meter-marker" id="meter-marker"><span class="knob"></span></div>
+            </div>
+            <div class="meter-labels">
+              <span>-30% · great deal</span>
+              <span>fair</span>
+              <span>+30% · overpriced</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict-note">
+          <p id="verdict-text">The verdict compares the seller's asking price with the model's fair value for this car.</p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
